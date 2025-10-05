@@ -1,0 +1,35 @@
+name: Cache Dependencies Test
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Prime Cache 2212594
+        id: cache-step
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: cache-2212594
+          restore-keys: |
+            cache-2212594
+
+      - name: prime-cache-2212594
+        run: |
+          if [ -z "${{ steps.cache-step.outputs.cache-hit }}" ]; then
+            echo "Cache miss"
+          else
+            echo "Cache hit"
+          fi
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy fastapi uvicorn
